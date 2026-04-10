@@ -21,6 +21,10 @@ from mech_interp.circuit_discovery.acdc import ACDCCircuitFinder
 from mech_interp.circuit_discovery.edge_attribution import EdgeAttribution
 from mech_interp.circuit_discovery.subgraph import Circuit, CircuitSubgraph
 from mech_interp.circuit_discovery.minimality import verify_minimality
+from mech_interp.circuit_discovery.completeness import (
+    CompletenessVerifier,
+    CompletenessReport,
+)
 
 __all__ = [
     "ACDCCircuitFinder",
@@ -28,4 +32,6 @@ __all__ = [
     "Circuit",
     "CircuitSubgraph",
     "verify_minimality",
+    "CompletenessVerifier",
+    "CompletenessReport",
 ]

@@ -11,13 +11,17 @@ Modules:
     transcoders         - Transcoders (Standard, Skip, Cross-Layer)
     activation_patching - Causal intervention methods
     lens                - Logit Lens and Tuned Lens
-    circuit_discovery   - Automated circuit finding (ACDC)
+    circuit_discovery   - Automated circuit finding (ACDC) + completeness
     probing             - Linear and nonlinear probing classifiers
     induction_heads     - Induction head detection and analysis
     attention           - Attention pattern analysis
-    superposition       - Superposition and feature geometry analysis
+    superposition       - Superposition, feature geometry, phase transitions
     visualization       - Plotting and visualization utilities
     utils               - Shared utilities (metrics, caching, data)
+    universality        - Cross-model feature comparison (CKA, MNN)
+    causal_scrubbing    - Rigorous circuit hypothesis testing
+    auto_interp         - Automated interpretability scoring
+    steering            - Feature steering and activation intervention
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

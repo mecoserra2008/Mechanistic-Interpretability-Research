@@ -19,8 +19,12 @@ Mechanistic interpretability aims to understand neural networks not as black box
 | **`probing`** | Linear & Non-linear Probing Classifiers | [Hewitt & Manning](https://arxiv.org/abs/1906.02715) (2019) |
 | **`induction_heads`** | Induction Head Detection & Analysis | [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads) (2022) |
 | **`attention`** | QK/OV Circuit Analysis, Head Importance | [Mathematical Framework](https://transformer-circuits.pub/2021/framework) (2021) |
-| **`superposition`** | Toy Models, Feature Geometry, Interference | [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model) (2022) |
+| **`superposition`** | Toy Models, Feature Geometry, Phase Transitions | [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model) (2022) |
 | **`visualization`** | Attention, Feature, Circuit, Activation Plots | Inspired by [CircuitsVis](https://github.com/TransformerLensOrg/CircuitsVis) |
+| **`universality`** | CKA, Mutual Nearest Neighbors, Feature Matching | [Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987) (2024) |
+| **`causal_scrubbing`** | Hypothesis Testing, Equivalence Classes | [Causal Scrubbing](https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/) (Redwood, 2023) |
+| **`auto_interp`** | Interpretability Scoring, Pattern Detection | [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity) (2024) |
+| **`steering`** | Activation Steering, Feature Clamping | [Activation Addition](https://arxiv.org/abs/2308.10248) (2023) |
 
 ## Installation
 
@@ -128,13 +132,17 @@ mech_interp/
 ├── probing/             # Linear & non-linear probing classifiers
 ├── induction_heads/     # Induction head detection & circuit analysis
 ├── attention/           # QK/OV circuit analysis, head importance
-├── superposition/       # Toy models, feature geometry, interference
+├── superposition/       # Toy models, feature geometry, phase transitions
+├── universality/        # Cross-model feature comparison (CKA, MNN)
+├── causal_scrubbing/    # Rigorous circuit hypothesis testing
+├── auto_interp/         # Automated interpretability scoring
+├── steering/            # Feature steering & activation intervention
 ├── visualization/       # Plotting utilities
 └── utils/               # Shared utilities (caching, metrics, data)
 
 docs/                    # Detailed documentation for each technique
-examples/                # Example scripts demonstrating each module
-tests/                   # Comprehensive test suite
+examples/                # 17 example scripts demonstrating each module
+tests/                   # Comprehensive test suite (340 tests)
 ```
 
 ## Documentation
@@ -153,6 +161,7 @@ Detailed documentation for each technique is available in the `docs/` directory:
 - [Superposition](docs/superposition.md) - Superposition and feature geometry
 - [Feature Visualization](docs/feature_visualization.md) - Visualization techniques
 - [API Reference](docs/api_reference.md) - Complete API documentation
+- [Open Challenges](docs/open_challenges.md) - Open hypotheses and testing systems
 - [Literature Review](docs/literature.md) - Comprehensive bibliography
 
 ## Running Tests
@@ -171,6 +180,10 @@ pytest tests/ -v
 6. **Templeton et al.** "Scaling Monosemanticity" (Anthropic, 2024)
 7. **Dunefsky et al.** "Transcoders Beat Sparse Autoencoders for Interpretability" (ICLR 2025)
 8. **Anthropic** "Circuit Tracing: Revealing Computational Graphs in Language Models" (2025)
+9. **Huh et al.** "The Platonic Representation Hypothesis" (2024)
+10. **Kornblith et al.** "Similarity of Neural Network Representations Revisited" (ICML 2019)
+11. **Chan et al.** "Causal Scrubbing: A Method for Rigorously Testing Interpretability Hypotheses" (2023)
+12. **Turner et al.** "Activation Addition: Steering Language Models Without Optimization" (2023)
 
 ## License
 

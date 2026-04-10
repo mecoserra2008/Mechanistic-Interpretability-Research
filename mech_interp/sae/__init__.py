@@ -20,6 +20,7 @@ from mech_interp.sae.topk_sae import TopKSAE
 from mech_interp.sae.jumprelu_sae import JumpReLUSAE
 from mech_interp.sae.trainer import SAETrainer
 from mech_interp.sae.analysis import FeatureAnalyzer
+from mech_interp.sae.absorption import AbsorptionDetector, AbsorptionReport
 
 __all__ = [
     "SAEConfig",
@@ -28,4 +29,6 @@ __all__ = [
     "JumpReLUSAE",
     "SAETrainer",
     "FeatureAnalyzer",
+    "AbsorptionDetector",
+    "AbsorptionReport",
 ]
