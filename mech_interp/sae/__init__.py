@@ -1,0 +1,31 @@
+"""Sparse Autoencoders for mechanistic interpretability.
+
+Sparse autoencoders decompose neural network activations into sparse,
+interpretable features. This module implements three SAE variants from
+the literature:
+
+- StandardSAE: ReLU activation + L1 sparsity penalty
+- TopKSAE: Structural sparsity via top-k selection
+- JumpReLUSAE: Learnable per-feature thresholds
+
+References:
+    - "Towards Monosemanticity" (Anthropic, 2023)
+    - "Scaling Monosemanticity" (Anthropic, 2024)
+    - "Sparse Autoencoders Find Highly Interpretable Features" (Cunningham et al., 2023)
+"""
+
+from mech_interp.sae.config import SAEConfig
+from mech_interp.sae.standard_sae import StandardSAE
+from mech_interp.sae.topk_sae import TopKSAE
+from mech_interp.sae.jumprelu_sae import JumpReLUSAE
+from mech_interp.sae.trainer import SAETrainer
+from mech_interp.sae.analysis import FeatureAnalyzer
+
+__all__ = [
+    "SAEConfig",
+    "StandardSAE",
+    "TopKSAE",
+    "JumpReLUSAE",
+    "SAETrainer",
+    "FeatureAnalyzer",
+]

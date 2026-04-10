@@ -1,0 +1,177 @@
+# Mechanistic Interpretability Research Framework
+
+A comprehensive Python framework implementing state-of-the-art techniques for **mechanistic interpretability** of neural networks. This framework provides tools for reverse-engineering how transformer models compute their outputs by identifying interpretable features, circuits, and computational mechanisms.
+
+## Overview
+
+Mechanistic interpretability aims to understand neural networks not as black boxes, but as computational systems whose internal mechanisms can be identified, analyzed, and verified. This framework implements the major techniques from the field, drawing from research by Anthropic, EleutherAI, Stanford NLP, and others.
+
+### Implemented Techniques
+
+| Module | Technique | Key References |
+|--------|-----------|---------------|
+| **`models`** | Hooked Transformers | [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) |
+| **`sae`** | Sparse Autoencoders (Standard, TopK, JumpReLU) | [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) (2023) |
+| **`transcoders`** | Transcoders (Standard, Skip, Cross-Layer) | [Transcoders Beat SAEs](https://arxiv.org/abs/2501.18823) (ICLR 2025) |
+| **`activation_patching`** | Activation Patching, Path Patching, Causal Tracing | [Interpretability in the Wild](https://arxiv.org/abs/2211.00593) (2022) |
+| **`lens`** | Logit Lens & Tuned Lens | [Eliciting Latent Predictions](https://arxiv.org/abs/2303.08112) (2023) |
+| **`circuit_discovery`** | ACDC, Edge Attribution, Minimality | [Automated Circuit Discovery](https://arxiv.org/abs/2304.14997) (2023) |
+| **`probing`** | Linear & Non-linear Probing Classifiers | [Hewitt & Manning](https://arxiv.org/abs/1906.02715) (2019) |
+| **`induction_heads`** | Induction Head Detection & Analysis | [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads) (2022) |
+| **`attention`** | QK/OV Circuit Analysis, Head Importance | [Mathematical Framework](https://transformer-circuits.pub/2021/framework) (2021) |
+| **`superposition`** | Toy Models, Feature Geometry, Interference | [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model) (2022) |
+| **`visualization`** | Attention, Feature, Circuit, Activation Plots | Inspired by [CircuitsVis](https://github.com/TransformerLensOrg/CircuitsVis) |
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/mecoserra2008/mechanistic-interpretability-research.git
+cd mechanistic-interpretability-research
+
+# Install in development mode
+pip install -e ".[dev]"
+
+# Or install dependencies directly
+pip install -r requirements.txt
+```
+
+### Requirements
+
+- Python 3.9+
+- PyTorch >= 2.0.0
+- einops, numpy, matplotlib, tqdm, jaxtyping, transformers, networkx
+
+## Quick Start
+
+### 1. Create a Hooked Transformer
+
+```python
+from mech_interp.models import HookedTransformer, TransformerConfig
+
+# Create a small model
+cfg = TransformerConfig(d_model=256, n_layers=4, n_heads=4, d_vocab=50257, n_ctx=512)
+model = HookedTransformer(cfg)
+
+# Or load a pretrained model
+model = HookedTransformer.from_pretrained("gpt2")
+
+# Cache all activations
+tokens = torch.randint(0, 50257, (1, 32))
+logits, cache = model.run_with_cache(tokens)
+attention_patterns = cache["blocks.0.attn.hook_pattern"]
+```
+
+### 2. Train a Sparse Autoencoder
+
+```python
+from mech_interp.sae import StandardSAE, SAEConfig, SAETrainer
+
+sae_cfg = SAEConfig(d_model=256, d_sae=256*8, l1_coeff=8e-5)
+sae = StandardSAE(sae_cfg)
+trainer = SAETrainer(sae, sae_cfg)
+
+# Train on collected activations
+metrics = trainer.train(activation_iterator, n_steps=10000)
+```
+
+### 3. Run Activation Patching
+
+```python
+from mech_interp.activation_patching import activation_patch
+
+# Which components matter for this prediction?
+patched_logits = activation_patch(
+    model, clean_tokens, corrupt_tokens,
+    hook_name="blocks.2.attn.hook_result",
+    metric_fn=lambda logits: logits[0, -1, target_token]
+)
+```
+
+### 4. Detect Induction Heads
+
+```python
+from mech_interp.induction_heads import detect_induction_heads, analyze_induction_circuit
+
+# Find induction heads
+heads = detect_induction_heads(model, threshold=0.4)
+for layer, head, score in heads:
+    print(f"L{layer}H{head}: induction_score={score:.3f}")
+
+# Analyze the complete circuit
+circuit = analyze_induction_circuit(model)
+print(circuit.summary())
+```
+
+### 5. Analyze Superposition
+
+```python
+from mech_interp.superposition import ToyModelSuperposition
+
+# Train a toy model with more features than dimensions
+toy = ToyModelSuperposition(n_features=20, d_hidden=5, feature_probability=0.05)
+losses = toy.train_model(n_steps=10000)
+metrics = toy.analyze()
+print(f"Features represented: {metrics.n_represented}/20")
+```
+
+## Project Structure
+
+```
+mech_interp/
+├── models/              # Hooked transformer with full activation access
+├── sae/                 # Sparse autoencoders (Standard, TopK, JumpReLU)
+├── transcoders/         # Transcoders (Standard, Skip, Cross-Layer)
+├── activation_patching/ # Causal intervention methods
+├── lens/                # Logit Lens & Tuned Lens
+├── circuit_discovery/   # ACDC, edge attribution, circuit verification
+├── probing/             # Linear & non-linear probing classifiers
+├── induction_heads/     # Induction head detection & circuit analysis
+├── attention/           # QK/OV circuit analysis, head importance
+├── superposition/       # Toy models, feature geometry, interference
+├── visualization/       # Plotting utilities
+└── utils/               # Shared utilities (caching, metrics, data)
+
+docs/                    # Detailed documentation for each technique
+examples/                # Example scripts demonstrating each module
+tests/                   # Comprehensive test suite
+```
+
+## Documentation
+
+Detailed documentation for each technique is available in the `docs/` directory:
+
+- [Field Overview](docs/overview.md) - Introduction to mechanistic interpretability
+- [Sparse Autoencoders](docs/sparse_autoencoders.md) - SAE theory, variants, and training
+- [Transcoders](docs/transcoders.md) - Transcoder architecture and comparison to SAEs
+- [Activation Patching](docs/activation_patching.md) - Causal intervention methods
+- [Logit Lens](docs/logit_lens.md) - Logit Lens and Tuned Lens
+- [Circuit Discovery](docs/circuit_discovery.md) - Automated circuit finding
+- [Probing](docs/probing.md) - Probing classifiers
+- [Induction Heads](docs/induction_heads.md) - Induction head detection
+- [Attention Analysis](docs/attention_analysis.md) - QK/OV circuit analysis
+- [Superposition](docs/superposition.md) - Superposition and feature geometry
+- [Feature Visualization](docs/feature_visualization.md) - Visualization techniques
+- [API Reference](docs/api_reference.md) - Complete API documentation
+- [Literature Review](docs/literature.md) - Comprehensive bibliography
+
+## Running Tests
+
+```bash
+pytest tests/ -v
+```
+
+## Key References
+
+1. **Elhage et al.** "A Mathematical Framework for Transformer Circuits" (2021)
+2. **Olsson et al.** "In-context Learning and Induction Heads" (2022)
+3. **Elhage et al.** "Toy Models of Superposition" (2022)
+4. **Bricken et al.** "Towards Monosemanticity" (Anthropic, 2023)
+5. **Conmy et al.** "Towards Automated Circuit Discovery for Mechanistic Interpretability" (2023)
+6. **Templeton et al.** "Scaling Monosemanticity" (Anthropic, 2024)
+7. **Dunefsky et al.** "Transcoders Beat Sparse Autoencoders for Interpretability" (ICLR 2025)
+8. **Anthropic** "Circuit Tracing: Revealing Computational Graphs in Language Models" (2025)
+
+## License
+
+MIT License
