@@ -14,6 +14,10 @@ from mech_interp.probing.linear_probe import LinearProbe
 from mech_interp.probing.nonlinear_probe import NonlinearProbe
 from mech_interp.probing.concept_probe import ConceptProbe
 from mech_interp.probing.mdl_probe import MDLProbe, MDLReport
+from mech_interp.probing.world_model_probe import (
+    WorldModelProbe,
+    WorldModelReport,
+)
 
 __all__ = [
     "LinearProbe",
@@ -21,4 +25,6 @@ __all__ = [
     "ConceptProbe",
     "MDLProbe",
     "MDLReport",
+    "WorldModelProbe",
+    "WorldModelReport",
 ]

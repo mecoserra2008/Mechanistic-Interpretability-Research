@@ -30,6 +30,10 @@ from mech_interp.activation_patching.resample_ablation import (
     mean_ablation,
     zero_ablation,
 )
+from mech_interp.activation_patching.attribution_patching import (
+    AttributionPatcher,
+    AttributionResult,
+)
 
 __all__ = [
     "activation_patch",
@@ -41,4 +45,6 @@ __all__ = [
     "edge_path_patch",
     "mean_ablation",
     "zero_ablation",
+    "AttributionPatcher",
+    "AttributionResult",
 ]

@@ -12,6 +12,11 @@ References:
 from mech_interp.attention.patterns import extract_attention_patterns, get_attention_pattern
 from mech_interp.attention.head_importance import score_head_importance, ablate_head
 from mech_interp.attention.qk_ov_analysis import analyze_qk_circuit, analyze_ov_circuit, QKAnalysis, OVAnalysis
+from mech_interp.attention.head_taxonomy import (
+    HeadTaxonomy,
+    HeadClassification,
+    TaxonomyReport,
+)
 
 __all__ = [
     "extract_attention_patterns",
@@ -22,4 +27,7 @@ __all__ = [
     "analyze_ov_circuit",
     "QKAnalysis",
     "OVAnalysis",
+    "HeadTaxonomy",
+    "HeadClassification",
+    "TaxonomyReport",
 ]

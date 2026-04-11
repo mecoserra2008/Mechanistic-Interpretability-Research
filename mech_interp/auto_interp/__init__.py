@@ -24,10 +24,24 @@ from mech_interp.auto_interp.detector import (
     PatternDetector,
     DetectedPattern,
 )
+from mech_interp.auto_interp.dashboard import (
+    FeatureDashboard,
+    FeatureDashboardBuilder,
+    MaxActivatingExample,
+)
+from mech_interp.auto_interp.labeling import (
+    AutomatedLabeler,
+    FeatureLabel,
+)
 
 __all__ = [
     "InterpretabilityScorer",
     "FeatureInterpretabilityReport",
     "PatternDetector",
     "DetectedPattern",
+    "FeatureDashboard",
+    "FeatureDashboardBuilder",
+    "MaxActivatingExample",
+    "AutomatedLabeler",
+    "FeatureLabel",
 ]
