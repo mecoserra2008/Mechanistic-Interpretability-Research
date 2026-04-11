@@ -39,6 +39,12 @@ from mech_interp.steering.feature_clamping import (
     FeatureClamper,
     ClampingResult,
 )
+from mech_interp.steering.refusal_direction import (
+    RefusalDirectionFinder,
+    DirectionalAblator,
+    DirectionCandidate,
+    AblationReport,
+)
 
 __all__ = [
     "ActivationSteerer",
@@ -46,4 +52,8 @@ __all__ = [
     "SteeringConfig",
     "FeatureClamper",
     "ClampingResult",
+    "RefusalDirectionFinder",
+    "DirectionalAblator",
+    "DirectionCandidate",
+    "AblationReport",
 ]

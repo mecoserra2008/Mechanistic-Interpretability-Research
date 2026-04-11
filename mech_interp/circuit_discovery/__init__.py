@@ -25,6 +25,19 @@ from mech_interp.circuit_discovery.completeness import (
     CompletenessVerifier,
     CompletenessReport,
 )
+from mech_interp.circuit_discovery.attribution_graph import (
+    AttributionGraph,
+    AttributionGraphBuilder,
+    AttributionEdge,
+    FeatureNode,
+)
+from mech_interp.circuit_discovery.sparse_feature_circuits import (
+    SparseFeatureCircuit,
+    SparseFeatureCircuitFinder,
+    FeatureCircuitNode,
+    FeatureCircuitEdge,
+    SHIFTAblator,
+)
 
 __all__ = [
     "ACDCCircuitFinder",
@@ -34,4 +47,13 @@ __all__ = [
     "verify_minimality",
     "CompletenessVerifier",
     "CompletenessReport",
+    "AttributionGraph",
+    "AttributionGraphBuilder",
+    "AttributionEdge",
+    "FeatureNode",
+    "SparseFeatureCircuit",
+    "SparseFeatureCircuitFinder",
+    "FeatureCircuitNode",
+    "FeatureCircuitEdge",
+    "SHIFTAblator",
 ]

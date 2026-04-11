@@ -150,6 +150,111 @@ This document maps the major open challenges in mechanistic interpretability as 
 
 ---
 
+## 8. Model Diffing (What Did Fine-Tuning Change?)
+
+**Challenge**: Given a base model and its fine-tuned version, *which features were added, removed, or kept?* This matters for safety (understanding what RLHF actually did), debugging (did fine-tuning break a capability?), and science (what concepts are model-universal vs task-specific?).
+
+**Status**: Standard SAE comparison across models is confounded by training-run variance - features that look "different" might just be permutations of the same concept. Crosscoders (Anthropic, Oct 2024) solve this by jointly training a single dictionary that must reconstruct both models with *shared* features.
+
+**Module**: `mech_interp.sae.crosscoder`
+
+**Open hypotheses**:
+- Fine-tuning primarily adds new features rather than modifying existing ones
+- The ratio of shared/site-specific features is a predictor of fine-tuning risk
+- Safety features are often among the "added" features in chat-tuned models
+- Model diffing generalizes to comparing across layers within a single model
+
+**Key tools**:
+- `Crosscoder`: Joint encoder + per-site decoders with total-norm normalization
+- `CrosscoderTrainer`: L1 penalty weighted by total decoder norm across sites
+- `analyze_model_diff`: Classifies features as shared / site-A-specific / site-B-specific
+
+---
+
+## 9. Feature-Level Circuit Tracing (Attribution Graphs)
+
+**Challenge**: Component-level circuits (attention heads, MLPs) are hard to interpret because a single component implements many different things. Feature-level circuits use SAE/transcoder features as nodes, producing traces like "months-of-year → days-in-February → logit for '28'" that humans can actually read.
+
+**Status**: Anthropic's March 2025 circuit tracing work demonstrated this on Claude 3.5 Haiku, producing interpretable traces for multi-step reasoning, planning, and multilingual behaviors. This is the current frontier of large-model interpretability.
+
+**Module**: `mech_interp.circuit_discovery.attribution_graph`
+
+**Open hypotheses**:
+- Attribution graphs reveal genuine algorithmic structure (e.g., planning, lookup tables)
+- Pruning by attribution threshold yields sparse, interpretable subgraphs
+- The fraction of task behavior explained by the top-k attribution paths is a completeness metric
+- Error nodes (unexplained residuals) decrease as SAE quality improves
+
+**Key tools**:
+- `AttributionGraphBuilder`: Extracts active features per (layer, position) and computes linearized attribution edges
+- `AttributionGraph`: DAG with prune-by-score, top-k path finding, and conversion to component Circuit
+- Support for mixing SAEs at multiple hook points into a unified feature basis
+
+---
+
+## 10. Behavior-Mediating Directions (Refusal Direction)
+
+**Challenge**: Can complex, open-ended behaviors like refusal, sycophancy, or deception be mediated by a *single direction* in activation space? If yes, this direction can be found via difference-of-means on contrastive prompts and permanently ablated by weight surgery.
+
+**Status**: Arditi et al. (NeurIPS 2024) demonstrated that refusal in chat-tuned models IS rank-1 mediated, and directional ablation bypasses refusal more completely than prompt-based jailbreaks. Open question: does this generalize to other behaviors and model families?
+
+**Module**: `mech_interp.steering.refusal_direction`
+
+**Open hypotheses**:
+- Refusal is mediated by a single direction across diverse harmful requests (confirmed)
+- Other behaviors (sycophancy, deception, honesty) are similarly low-rank
+- The optimal direction lives at a specific mid-layer depth that scales with model size
+- Weight-level directional ablation is more robust to context than activation-level steering
+
+**Key tools**:
+- `RefusalDirectionFinder`: Difference-of-means extraction + scoring by on-the-fly projection ablation
+- `DirectionalAblator`: Permanent orthogonal projection applied to W_O, W_out, W_E, W_pos
+- Reversible via `restore()` for comparison experiments
+
+---
+
+## 11. Feature-to-Feature Causal Circuits (SHIFT)
+
+**Challenge**: Discovering circuits at the feature level (not component level), including *error nodes* that account for what the SAE couldn't explain. Enables SHIFT - surgical debiasing by ablating specific features that encode spurious correlations.
+
+**Status**: Marks et al. (ICLR 2025) demonstrated feature circuits for linguistic tasks and used SHIFT to remove gender bias from a pronoun prediction task without retraining. Scaling to large models and diverse tasks is ongoing.
+
+**Module**: `mech_interp.circuit_discovery.sparse_feature_circuits`
+
+**Open hypotheses**:
+- Feature circuits have predictable structure (feedforward, not recurrent through attention)
+- Error nodes concentrate at specific layers where SAE quality is weakest
+- SHIFT ablation of spurious features generalizes off-distribution better than retraining
+- The fraction of task behavior captured by feature circuits predicts SAE interpretability
+
+**Key tools**:
+- `SparseFeatureCircuitFinder`: Integrated-gradient-style attribution between feature pairs
+- `SparseFeatureCircuit`: Data structure with error nodes, feature nodes, and attribution scoring
+- `SHIFTAblator`: Zero spurious features via encode-modify-decode during inference
+
+---
+
+## 12. Information-Theoretic Probing (MDL)
+
+**Challenge**: Standard probing accuracy conflates "the representation encodes the property" with "the probe can memorize the labels". A high-capacity probe always achieves high accuracy, even on random labels. How do we distinguish genuine encoding from memorization?
+
+**Status**: Voita & Titov (2020) proposed Minimum Description Length (MDL) probing, which measures the *codelength* needed to transmit labels given representations. Lower codelength = better encoding. This has gained traction but hasn't been integrated into mainstream interpretability frameworks.
+
+**Module**: `mech_interp.probing.mdl_probe`
+
+**Open hypotheses**:
+- MDL compression ratio is a better predictor of feature quality than probe accuracy
+- Prequential (online) MDL is robust to probe hyperparameters
+- Variational MDL matches prequential MDL at a fraction of the compute
+- Compression ratio correlates with feature interpretability scores
+
+**Key tools**:
+- `MDLProbe.online_code`: Prequential codelength on exponentially-growing prefixes
+- `MDLProbe.variational_code`: Bayesian probe with KL-regularized posterior
+- `MDLReport`: Compression ratio, per-block prequential losses, codelength reduction
+
+---
+
 ## Experimental Protocol
 
 For each hypothesis, the framework supports a standard experimental protocol:

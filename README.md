@@ -24,7 +24,11 @@ Mechanistic interpretability aims to understand neural networks not as black box
 | **`universality`** | CKA, Mutual Nearest Neighbors, Feature Matching | [Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987) (2024) |
 | **`causal_scrubbing`** | Hypothesis Testing, Equivalence Classes | [Causal Scrubbing](https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/) (Redwood, 2023) |
 | **`auto_interp`** | Interpretability Scoring, Pattern Detection | [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity) (2024) |
-| **`steering`** | Activation Steering, Feature Clamping | [Activation Addition](https://arxiv.org/abs/2308.10248) (2023) |
+| **`steering`** | Activation Steering, Feature Clamping, Refusal Direction | [Activation Addition](https://arxiv.org/abs/2308.10248) (2023), [Arditi et al.](https://arxiv.org/abs/2406.11717) (2024) |
+| **`sae.crosscoder`** | Sparse Crosscoders for Model Diffing | [Sparse Crosscoders](https://transformer-circuits.pub/2024/crosscoders/) (Anthropic, 2024) |
+| **`circuit_discovery.attribution_graph`** | Feature-Level Circuit Tracing | [Circuit Tracing / Attribution Graphs](https://transformer-circuits.pub/2025/attribution-graphs/) (Anthropic, 2025) |
+| **`circuit_discovery.sparse_feature_circuits`** | Feature-to-Feature Circuits + SHIFT | [Sparse Feature Circuits](https://arxiv.org/abs/2403.19647) (Marks et al., ICLR 2025) |
+| **`probing.mdl_probe`** | MDL / Information-Theoretic Probing | [MDL Probing](https://arxiv.org/abs/2003.12298) (Voita & Titov, 2020) |
 
 ## Installation
 
@@ -141,8 +145,8 @@ mech_interp/
 └── utils/               # Shared utilities (caching, metrics, data)
 
 docs/                    # Detailed documentation for each technique
-examples/                # 17 example scripts demonstrating each module
-tests/                   # Comprehensive test suite (340 tests)
+examples/                # 22 example scripts demonstrating each module
+tests/                   # Comprehensive test suite (412 tests)
 ```
 
 ## Documentation
