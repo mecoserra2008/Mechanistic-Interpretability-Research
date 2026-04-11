@@ -42,6 +42,13 @@ Mechanistic interpretability aims to understand neural networks not as black box
 | **`benchmarks`** | IOI, SAE benchmark, circuit benchmark | [IOI](https://arxiv.org/abs/2211.00593), [SAEBench](https://www.neuronpedia.org/sae-bench) (2022-24) |
 | **`auto_interp.dashboard`** | Feature dashboards for inspection | SAE-Vis, Neuronpedia (2023-24) |
 | **`auto_interp.labeling`** | Automated template-based labeling | [Language Models Can Explain Neurons](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html) (OpenAI, 2023) |
+| **`trading.architectures`** | KAN / Liquid NN / Neural SDE / Mamba / Regime-MoE / PINN | [KAN](https://arxiv.org/abs/2404.19756) (2024), [Liquid NNs](https://www.nature.com/articles/s42256-022-00556-7) (Nature MI 2022), [Mamba](https://arxiv.org/abs/2312.00752) (2024) |
+| **`trading.robustness`** | Huber/Quantile/IQN losses, VIB, Concrete Dropout, CPC, Adv. | [Deep VIB](https://arxiv.org/abs/1612.00410), [IQN](https://arxiv.org/abs/1806.06923), [Concrete Dropout](https://arxiv.org/abs/1705.07832) |
+| **`trading.uncertainty`** | Adaptive Conformal, Evidential Regression, Deep Ensembles | [ACI](https://arxiv.org/abs/2106.00170), [Evidential](https://arxiv.org/abs/1910.02600), [Deep Ensembles](https://arxiv.org/abs/1612.01474) |
+| **`trading.causal`** | IRM, Neural Granger, causal feature selection | [IRM](https://arxiv.org/abs/1907.02893), [Neural Granger](https://arxiv.org/abs/1802.05842) |
+| **`trading.backtesting`** | Purged K-Fold CV, Deflated Sharpe, Stationary Bootstrap | Lopez de Prado (2018), [Deflated SR](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551) |
+| **`trading.analysis`** | Alpha decay, regime detection, policy distillation, PBO | [Soft Decision Trees](https://arxiv.org/abs/1711.09784), PBO (Bailey et al.) |
+| **`world_models`** | DreamerV3 RSSM, MAML, Reptile, Structural Causal Models | [DreamerV3](https://arxiv.org/abs/2301.04104), [MAML](https://arxiv.org/abs/1703.03400), [CausRL](https://arxiv.org/abs/2102.11107) |
 
 ## Installation
 
@@ -158,8 +165,8 @@ mech_interp/
 └── utils/               # Shared utilities (caching, metrics, data)
 
 docs/                    # Detailed documentation for each technique
-examples/                # 32 example scripts demonstrating each module
-tests/                   # Comprehensive test suite (524 tests)
+examples/                # 37 example scripts demonstrating each module
+tests/                   # Comprehensive test suite (622 tests)
 ```
 
 ## Documentation

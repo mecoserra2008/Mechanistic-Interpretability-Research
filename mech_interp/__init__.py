@@ -35,6 +35,13 @@ Modules:
     safety              - CCS (Contrast-Consistent Search), backdoor
                           detection, sycophancy direction
     benchmarks          - IOI benchmark, SAE benchmark, circuit benchmark
+    trading             - Algorithmic trading: KAN, Liquid NN, Neural SDE,
+                          SSM, MoE, robust losses, conformal prediction,
+                          evidential regression, IRM, neural Granger,
+                          backtesting, alpha decay, deflated Sharpe
+    world_models        - Low-training world models: DreamerV3-style RSSM,
+                          MAML/Reptile meta-learning, structural priors,
+                          structural causal models with interventions
 """
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
