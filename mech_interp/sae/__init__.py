@@ -21,6 +21,12 @@ from mech_interp.sae.jumprelu_sae import JumpReLUSAE
 from mech_interp.sae.trainer import SAETrainer
 from mech_interp.sae.analysis import FeatureAnalyzer
 from mech_interp.sae.absorption import AbsorptionDetector, AbsorptionReport
+from mech_interp.sae.crosscoder import (
+    Crosscoder,
+    CrosscoderConfig,
+    CrosscoderTrainer,
+    ModelDiffReport,
+)
 
 __all__ = [
     "SAEConfig",
@@ -31,4 +37,8 @@ __all__ = [
     "FeatureAnalyzer",
     "AbsorptionDetector",
     "AbsorptionReport",
+    "Crosscoder",
+    "CrosscoderConfig",
+    "CrosscoderTrainer",
+    "ModelDiffReport",
 ]
