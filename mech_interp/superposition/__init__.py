@@ -18,5 +18,19 @@ References:
 from mech_interp.superposition.toy_model import ToyModelSuperposition
 from mech_interp.superposition.geometry import FeatureGeometry
 from mech_interp.superposition.interference import InterferenceMeasurer
+from mech_interp.superposition.phase_transitions import (
+    PhaseTransitionMapper,
+    PhaseDiagram,
+    PhasePoint,
+    TransitionPoint,
+)
 
-__all__ = ["ToyModelSuperposition", "FeatureGeometry", "InterferenceMeasurer"]
+__all__ = [
+    "ToyModelSuperposition",
+    "FeatureGeometry",
+    "InterferenceMeasurer",
+    "PhaseTransitionMapper",
+    "PhaseDiagram",
+    "PhasePoint",
+    "TransitionPoint",
+]
