@@ -18,6 +18,9 @@ from mech_interp.sae.config import SAEConfig
 from mech_interp.sae.standard_sae import StandardSAE
 from mech_interp.sae.topk_sae import TopKSAE
 from mech_interp.sae.jumprelu_sae import JumpReLUSAE
+from mech_interp.sae.gated_sae import GatedSAE
+from mech_interp.sae.matryoshka_sae import MatryoshkaSAE
+from mech_interp.sae.end_to_end_sae import EndToEndSAE
 from mech_interp.sae.trainer import SAETrainer
 from mech_interp.sae.analysis import FeatureAnalyzer
 from mech_interp.sae.absorption import AbsorptionDetector, AbsorptionReport
@@ -33,6 +36,9 @@ __all__ = [
     "StandardSAE",
     "TopKSAE",
     "JumpReLUSAE",
+    "GatedSAE",
+    "MatryoshkaSAE",
+    "EndToEndSAE",
     "SAETrainer",
     "FeatureAnalyzer",
     "AbsorptionDetector",

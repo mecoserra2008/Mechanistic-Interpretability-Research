@@ -26,9 +26,22 @@ Mechanistic interpretability aims to understand neural networks not as black box
 | **`auto_interp`** | Interpretability Scoring, Pattern Detection | [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity) (2024) |
 | **`steering`** | Activation Steering, Feature Clamping, Refusal Direction | [Activation Addition](https://arxiv.org/abs/2308.10248) (2023), [Arditi et al.](https://arxiv.org/abs/2406.11717) (2024) |
 | **`sae.crosscoder`** | Sparse Crosscoders for Model Diffing | [Sparse Crosscoders](https://transformer-circuits.pub/2024/crosscoders/) (Anthropic, 2024) |
+| **`sae.gated_sae`** | Gated SAE with separate gate/magnitude paths | [Improving Dictionary Learning with Gated SAEs](https://arxiv.org/abs/2404.16014) (DeepMind, 2024) |
+| **`sae.matryoshka_sae`** | Nested feature hierarchies | [Matryoshka SAEs](https://arxiv.org/abs/2503.17547) (Bussmann et al., 2024) |
+| **`sae.end_to_end_sae`** | Downstream-KL-trained SAE | [End-to-End SAE](https://arxiv.org/abs/2405.12241) (Braun et al., 2024) |
 | **`circuit_discovery.attribution_graph`** | Feature-Level Circuit Tracing | [Circuit Tracing / Attribution Graphs](https://transformer-circuits.pub/2025/attribution-graphs/) (Anthropic, 2025) |
 | **`circuit_discovery.sparse_feature_circuits`** | Feature-to-Feature Circuits + SHIFT | [Sparse Feature Circuits](https://arxiv.org/abs/2403.19647) (Marks et al., ICLR 2025) |
+| **`activation_patching.attribution_patching`** | Fast gradient-based patching (AtP*) | [Attribution Patching](https://arxiv.org/abs/2310.10348) (Syed, Nanda, Kramár, 2023) |
 | **`probing.mdl_probe`** | MDL / Information-Theoretic Probing | [MDL Probing](https://arxiv.org/abs/2003.12298) (Voita & Titov, 2020) |
+| **`probing.world_model_probe`** | World-state linear probes + causal intervention | [Othello-GPT](https://arxiv.org/abs/2210.13382) (Li et al., ICLR 2023) |
+| **`representations`** | Function vectors, task vectors, LRH, LEACE/INLP | [Function Vectors](https://arxiv.org/abs/2310.15213), [LEACE](https://arxiv.org/abs/2306.03819) (2024) |
+| **`attention.head_taxonomy`** | Automatic head classification | [Successor Heads](https://arxiv.org/abs/2312.09230) (Gould et al., ICLR 2024) |
+| **`das`** | Distributed Alignment Search + Boundless DAS | [DAS](https://arxiv.org/abs/2303.02536), [Boundless DAS](https://arxiv.org/abs/2305.08809) (2023) |
+| **`development`** | Grokking, LLC (SLT), feature formation | [Progress Measures for Grokking](https://arxiv.org/abs/2301.05217), [LLC](https://arxiv.org/abs/2308.12108) (2023) |
+| **`safety`** | CCS, backdoor detection, sycophancy | [CCS](https://arxiv.org/abs/2212.03827), [Sleeper Agents](https://arxiv.org/abs/2401.05566) (2023-24) |
+| **`benchmarks`** | IOI, SAE benchmark, circuit benchmark | [IOI](https://arxiv.org/abs/2211.00593), [SAEBench](https://www.neuronpedia.org/sae-bench) (2022-24) |
+| **`auto_interp.dashboard`** | Feature dashboards for inspection | SAE-Vis, Neuronpedia (2023-24) |
+| **`auto_interp.labeling`** | Automated template-based labeling | [Language Models Can Explain Neurons](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html) (OpenAI, 2023) |
 
 ## Installation
 
@@ -145,8 +158,8 @@ mech_interp/
 └── utils/               # Shared utilities (caching, metrics, data)
 
 docs/                    # Detailed documentation for each technique
-examples/                # 22 example scripts demonstrating each module
-tests/                   # Comprehensive test suite (412 tests)
+examples/                # 32 example scripts demonstrating each module
+tests/                   # Comprehensive test suite (524 tests)
 ```
 
 ## Documentation
